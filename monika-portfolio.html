@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monika Sharma — Backend Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: #1e1e2e;
+    --accent: #7c6af7;
+    --accent2: #e96b7c;
+    --accent3: #44d9a2;
+    --text: #e8e8f0;
+    --muted: #6b6b85;
+    --highlight: #f0f0ff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* Noise grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--highlight);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 4rem;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 60% at 70% 50%, rgba(124,106,247,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(68,217,162,0.08) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent3);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent3);
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--highlight);
+    margin-bottom: 0.5rem;
+  }
+
+  h1 .role {
+    display: block;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    color: var(--accent);
+    font-weight: 600;
+    margin-top: 0.3rem;
+  }
+
+  .hero-desc {
+    margin-top: 1.5rem;
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.7;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid var(--accent);
+  }
+
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--accent);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Hero Visual */
+  .hero-visual {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .code-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    width: 380px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    line-height: 1.8;
+    position: relative;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .code-card::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent), transparent 50%, var(--accent3));
+    z-index: -1;
+  }
+
+  .code-dots {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 1.5rem;
+  }
+
+  .code-dots span {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  .code-dots span:nth-child(1) { background: #ff5f57; }
+  .code-dots span:nth-child(2) { background: #ffbd2e; }
+  .code-dots span:nth-child(3) { background: #28c840; }
+
+  .code-kw { color: #c792ea; }
+  .code-fn { color: #82aaff; }
+  .code-str { color: var(--accent3); }
+  .code-comment { color: #546e7a; font-style: italic; }
+  .code-var { color: #f78c6c; }
+
+  /* Badges */
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2rem;
+  }
+
+  .badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 4rem;
+    position: relative;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--highlight);
+    margin-bottom: 3rem;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--surface); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .skill-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+
+  .skill-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--highlight);
+    margin-bottom: 1rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .skill-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    padding: 0.3rem 0.7rem;
+    background: rgba(124,106,247,0.1);
+    color: var(--accent);
+    border: 1px solid rgba(124,106,247,0.2);
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  .skill-tag.green {
+    background: rgba(68,217,162,0.08);
+    color: var(--accent3);
+    border-color: rgba(68,217,162,0.2);
+  }
+
+  .skill-tag.pink {
+    background: rgba(233,107,124,0.08);
+    color: var(--accent2);
+    border-color: rgba(233,107,124,0.2);
+  }
+
+  /* STATS */
+  .stats-row {
+    display: flex;
+    gap: 4rem;
+    margin-bottom: 4rem;
+    padding: 2.5rem 3rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    align-items: center;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.4rem;
+  }
+
+  .stat-divider {
+    width: 1px;
+    height: 50px;
+    background: var(--border);
+  }
+
+  /* PROJECTS */
+  #projects { background: var(--bg); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .project-card:hover {
+    border-color: rgba(124,106,247,0.4);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(124,106,247,0.15);
+  }
+
+  .project-card:hover::before { opacity: 1; }
+
+  .project-card.featured {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .project-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .project-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--highlight);
+    margin-bottom: 0.4rem;
+    letter-spacing: -0.02em;
+  }
+
+  .project-url {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent3);
+    margin-bottom: 1.2rem;
+    display: block;
+    text-decoration: none;
+  }
+
+  .project-url:hover { text-decoration: underline; }
+
+  .project-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-features {
+    list-style: none;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-features li {
+    font-size: 0.85rem;
+    color: #9090aa;
+    padding: 0.3rem 0;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .project-features li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .stack-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.04);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    letter-spacing: 0.04em;
+  }
+
+  /* EXPERIENCE */
+  #experience { background: var(--surface); }
+
+  .exp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 2.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color 0.3s;
+  }
+
+  .exp-item:hover { border-color: var(--accent); }
+
+  .exp-meta {
+    border-right: 1px solid var(--border);
+    padding-right: 2rem;
+  }
+
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+
+  .exp-company {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    color: var(--highlight);
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .exp-location {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .exp-role {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--highlight);
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  .exp-highlights {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .exp-highlights li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .exp-highlights li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent3);
+    font-size: 0.7rem;
+    top: 2px;
+  }
+
+  /* CONTACT */
+  #contact { background: var(--bg); }
+
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-info p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--text);
+    text-decoration: none;
+    padding: 1rem 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  .contact-link-icon {
+    font-size: 1.1rem;
+    min-width: 24px;
+    text-align: center;
+  }
+
+  .award-badge {
+    margin-top: 2rem;
+    padding: 1.5rem 2rem;
+    background: linear-gradient(135deg, rgba(124,106,247,0.1), rgba(68,217,162,0.05));
+    border: 1px solid rgba(124,106,247,0.3);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .award-badge-icon { font-size: 2rem; }
+
+  .award-badge-text {
+    font-size: 0.88rem;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .award-badge-text strong {
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    color: var(--highlight);
+    margin-bottom: 0.2rem;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* SCROLL ANIMATION */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 1.5rem; padding-top: 100px; }
+    .hero-visual { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 1rem; }
+    .exp-meta { border-right: none; border-bottom: 1px solid var(--border); padding-right: 0; padding-bottom: 1rem; }
+    .contact-wrapper { grid-template-columns: 1fr; }
+    .stats-row { flex-wrap: wrap; gap: 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Monika<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content reveal">
+    <div class="hero-tag">Available for new projects</div>
+    <h1>
+      Monika Sharma
+      <span class="role">Backend Developer</span>
+    </h1>
+    <p class="hero-desc">
+      4+ years building production-grade web applications and REST APIs. Specialized in Laravel, Node.js, real-time systems, and payment integrations. Twice awarded Employee of the Year.
+    </p>
+    <div class="hero-badges">
+      <span class="badge">Laravel</span>
+      <span class="badge">Node.js</span>
+      <span class="badge">REST APIs</span>
+      <span class="badge">MySQL</span>
+      <span class="badge">React</span>
+      <span class="badge">Socket.io</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
+  </div>
+
+  <div class="hero-visual reveal">
+    <div class="code-card">
+      <div class="code-dots">
+        <span></span><span></span><span></span>
+      </div>
+      <div>
+        <span class="code-comment">// Building scalable APIs</span><br>
+        <span class="code-kw">Route</span>::<span class="code-fn">middleware</span>(<span class="code-str">'auth:api'</span>)<br>
+        &nbsp;&nbsp;-><span class="code-fn">group</span>(<span class="code-kw">function</span>() {<br><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-kw">Route</span>::<span class="code-fn">get</span>(<span class="code-str">'/rankings'</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<span class="code-var">RankingController</span>::<span class="code-kw">class</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-str">'liveScores'</span>]);<br><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-kw">Route</span>::<span class="code-fn">post</span>(<span class="code-str">'/payment'</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<span class="code-var">PaymentController</span>::<span class="code-kw">class</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-str">'initiate'</span>]);<br>
+        &nbsp;&nbsp;});
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I work with</div>
+  <h2>Technical Skills</h2>
+
+  <div class="stats-row reveal">
+    <div class="stat">
+      <div class="stat-num">4+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Live Applications</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Payment Gateways</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">50K+</div>
+      <div class="stat-label">Records Processed / Batch</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">2×</div>
+      <div class="stat-label">Employee of the Year</div>
+    </div>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">⚙️</div>
+      <h3>Backend Development</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">PHP 8.x</span>
+        <span class="skill-tag">Laravel</span>
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">REST API Design</span>
+        <span class="skill-tag">MVC Architecture</span>
+        <span class="skill-tag">Queue Jobs</span>
+        <span class="skill-tag">Caching</span>
+        <span class="skill-tag">Middleware</span>
+        <span class="skill-tag">Artisan CLI</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">🗄️</div>
+      <h3>Database & Storage</h3>
+      <div class="skill-tags">
+        <span class="skill-tag green">MySQL</span>
+        <span class="skill-tag green">PostgreSQL</span>
+        <span class="skill-tag green">MongoDB</span>
+        <span class="skill-tag green">Eloquent ORM</span>
+        <span class="skill-tag green">Query Optimization</span>
+        <span class="skill-tag green">Indexing</span>
+        <span class="skill-tag green">Eager Loading</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">🎨</div>
+      <h3>Frontend & Tools</h3>
+      <div class="skill-tags">
+        <span class="skill-tag pink">React</span>
+        <span class="skill-tag pink">JavaScript</span>
+        <span class="skill-tag pink">HTML5 / CSS3</span>
+        <span class="skill-tag pink">jQuery</span>
+        <span class="skill-tag pink">AJAX</span>
+        <span class="skill-tag pink">Blade Templates</span>
+        <span class="skill-tag pink">Socket.io</span>
+        <span class="skill-tag pink">Git / GitHub</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">💳</div>
+      <h3>Payment Gateways</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Razorpay</span>
+        <span class="skill-tag">Stripe</span>
+        <span class="skill-tag">PhonePe</span>
+        <span class="skill-tag">Easebuzz</span>
+        <span class="skill-tag">Webhook Handling</span>
+        <span class="skill-tag">Transaction Mgmt</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">📡</div>
+      <h3>Real-Time Systems</h3>
+      <div class="skill-tags">
+        <span class="skill-tag green">Socket.io</span>
+        <span class="skill-tag green">Laravel Echo</span>
+        <span class="skill-tag green">WebSockets</span>
+        <span class="skill-tag green">Live Scoring</span>
+        <span class="skill-tag green">Event Broadcasting</span>
+        <span class="skill-tag green">Push Notifications</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">🏗️</div>
+      <h3>Architecture & APIs</h3>
+      <div class="skill-tags">
+        <span class="skill-tag pink">RESTful APIs</span>
+        <span class="skill-tag pink">JWT Auth</span>
+        <span class="skill-tag pink">Role-Based Access</span>
+        <span class="skill-tag pink">API Versioning</span>
+        <span class="skill-tag pink">Admin Panels</span>
+        <span class="skill-tag pink">Excel Pipelines</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">What I've built</div>
+  <h2>Featured Projects</h2>
+
+  <div class="projects-grid">
+
+    <!-- Featured -->
+    <div class="project-card featured reveal">
+      <div>
+        <div class="project-num">01 — LIVE PROJECT</div>
+        <h3>Yoga Ranking System</h3>
+        <a href="https://yogaranking.in" class="project-url" target="_blank">yogaranking.in ↗</a>
+        <p>India's official Yogasana competition ranking platform. Built the complete backend handling 5,000+ registered players, 250+ referees, and 170+ affiliated units across district, state, national, and international events.</p>
+        <ul class="project-features">
+          <li>Multi-referee scoring engine with weighted calculations</li>
+          <li>Automatic result aggregation & live world ranking generation</li>
+          <li>Real-time score broadcasting via Socket.io</li>
+          <li>REST API consumed by Yogasana Android App</li>
+          <li>Individual, team, and open challenge format support</li>
+        </ul>
+      </div>
+      <div>
+        <div style="background: rgba(124,106,247,0.08); border: 1px solid rgba(124,106,247,0.2); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem;">
+          <div style="font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--accent); margin-bottom: 0.5rem;">PLATFORM SCALE</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.5rem;">
+            <div>
+              <div style="font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--highlight);">5,000+</div>
+              <div style="font-size: 0.75rem; color: var(--muted);">Players</div>
+            </div>
+            <div>
+              <div style="font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--highlight);">250+</div>
+              <div style="font-size: 0.75rem; color: var(--muted);">Referees</div>
+            </div>
+            <div>
+              <div style="font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--highlight);">170+</div>
+              <div style="font-size: 0.75rem; color: var(--muted);">Units</div>
+            </div>
+            <div>
+              <div style="font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--highlight);">Live</div>
+              <div style="font-size: 0.75rem; color: var(--muted);">Scoring</div>
+            </div>
+          </div>
+        </div>
+        <div class="project-stack">
+          <span class="stack-tag">Laravel</span>
+          <span class="stack-tag">PHP</span>
+          <span class="stack-tag">MySQL</span>
+          <span class="stack-tag">Socket.io</span>
+          <span class="stack-tag">REST API</span>
+          <span class="stack-tag">Razorpay</span>
+          <span class="stack-tag">Android Integration</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-card reveal">
+      <div class="project-num">02 — LIVE PROJECT</div>
+      <h3>E-Commerce Platform</h3>
+      <a href="#" class="project-url">Multi-Vendor Marketplace</a>
+      <p>Full-stack multi-vendor e-commerce solution with complete product catalog, cart system, order lifecycle management, and vendor dashboards. Built for high traffic with optimized query performance.</p>
+      <ul class="project-features">
+        <li>Multi-vendor product catalog with categories</li>
+        <li>Cart, checkout, and order tracking</li>
+        <li>Razorpay & Stripe payment integration with webhooks</li>
+        <li>Vendor dashboard with sales analytics</li>
+        <li>Admin panel with inventory management</li>
+        <li>JWT-based auth & role-based access control</li>
+      </ul>
+      <div class="project-stack" style="margin-top: auto;">
+        <span class="stack-tag">Laravel</span>
+        <span class="stack-tag">MySQL</span>
+        <span class="stack-tag">Razorpay</span>
+        <span class="stack-tag">Stripe</span>
+        <span class="stack-tag">Redis</span>
+        <span class="stack-tag">REST API</span>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project-card reveal">
+      <div class="project-num">03 — LIVE PROJECT</div>
+      <h3>Real-Time Chat Application</h3>
+      <a href="#" class="project-url">Node.js + WebSocket Platform</a>
+      <p>Scalable real-time messaging platform built with Node.js and WebSockets. Supports private messaging, group channels, typing indicators, and message delivery receipts — all in real time.</p>
+      <ul class="project-features">
+        <li>Bi-directional WebSocket communication with Socket.io</li>
+        <li>Private & group chat with read receipts</li>
+        <li>Message history stored in MongoDB</li>
+        <li>Online presence & typing indicators</li>
+        <li>File sharing and media support</li>
+        <li>React frontend with real-time state sync</li>
+      </ul>
+      <div class="project-stack" style="margin-top: auto;">
+        <span class="stack-tag">Node.js</span>
+        <span class="stack-tag">Socket.io</span>
+        <span class="stack-tag">MongoDB</span>
+        <span class="stack-tag">React</span>
+        <span class="stack-tag">JWT</span>
+        <span class="stack-tag">Express</span>
+      </div>
+    </div>
+
+    <!-- Project 4 -->
+    <div class="project-card reveal">
+      <div class="project-num">04 — LIVE PROJECT</div>
+      <h3>At Your Home — Healthcare</h3>
+      <a href="https://atyourhome.co.in" class="project-url" target="_blank">atyourhome.co.in ↗</a>
+      <p>Healthcare service platform offering 13+ service verticals including nursing, physiotherapy, lab tests, pharmacy, medical equipment rental, dialysis, and ambulance booking for Chokkam Health Care Pvt. Ltd.</p>
+      <ul class="project-features">
+        <li>Location-aware booking with real-time slot management</li>
+        <li>Automated booking confirmations & notifications</li>
+        <li>Partner onboarding & verification flows</li>
+        <li>Admin panel for end-to-end operations management</li>
+        <li>13+ service verticals with individual workflows</li>
+      </ul>
+      <div class="project-stack" style="margin-top: auto;">
+        <span class="stack-tag">Laravel</span>
+        <span class="stack-tag">MySQL</span>
+        <span class="stack-tag">REST API</span>
+        <span class="stack-tag">Payment Gateway</span>
+        <span class="stack-tag">Location Services</span>
+      </div>
+    </div>
+
+    <!-- Project 5 -->
+    <div class="project-card reveal">
+      <div class="project-num">05 — LIVE PROJECT</div>
+      <h3>E-Learning Platform</h3>
+      <a href="#" class="project-url">Course Management System</a>
+      <p>Comprehensive e-learning platform with course management, video streaming integration, and detailed student progress tracking. Instructors can create structured courses and monitor learner engagement.</p>
+      <ul class="project-features">
+        <li>Course creation with module & lesson structure</li>
+        <li>Video streaming with progress tracking</li>
+        <li>Student dashboard with completion metrics</li>
+        <li>Quiz and assessment engine with auto-grading</li>
+        <li>Certificate generation on course completion</li>
+        <li>Subscription & payment management</li>
+      </ul>
+      <div class="project-stack" style="margin-top: auto;">
+        <span class="stack-tag">Laravel</span>
+        <span class="stack-tag">MySQL</span>
+        <span class="stack-tag">React</span>
+        <span class="stack-tag">Video Streaming</span>
+        <span class="stack-tag">Razorpay</span>
+      </div>
+    </div>
+
+    <!-- Project 6 -->
+    <div class="project-card reveal">
+      <div class="project-num">06 — LIVE PROJECT</div>
+      <h3>Shree Kalyanam — Wedding</h3>
+      <a href="https://shreekalyanam.com" class="project-url" target="_blank">shreekalyanam.com ↗</a>
+      <p>Wedding services marketplace for Kalpvriksha Online Solution Pvt. Ltd., connecting couples with 20+ vendor categories including photographers, decorators, caterers, venues, and makeup artists.</p>
+      <ul class="project-features">
+        <li>Dual-module platform: event planning + travel</li>
+        <li>Vendor onboarding with profile verification</li>
+        <li>Booking flows with payment integration</li>
+        <li>Real-time notifications for confirmations</li>
+        <li>Couple portal with wishlist & planning tools</li>
+      </ul>
+      <div class="project-stack" style="margin-top: auto;">
+        <span class="stack-tag">Laravel</span>
+        <span class="stack-tag">MySQL</span>
+        <span class="stack-tag">Razorpay</span>
+        <span class="stack-tag">Notification System</span>
+        <span class="stack-tag">Vendor Portal</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Where I've worked</div>
+  <h2>Work Experience</h2>
+
+  <div class="exp-list">
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-period">2021 — Present</div>
+        <div class="exp-company">Aamod IT Solutions</div>
+        <div class="exp-location">Jaipur, India</div>
+      </div>
+      <div>
+        <div class="exp-role">Senior Laravel Developer</div>
+        <ul class="exp-highlights">
+          <li>Designed and delivered 10+ full-scale Laravel applications across Healthcare, Astrology, E-commerce, Event Management, and Service-on-demand domains</li>
+          <li>Architected RESTful API layers consumed by web frontends and Flutter mobile apps, ensuring consistent data contracts and versioning</li>
+          <li>Integrated 4 payment gateways (Razorpay, Stripe, PhonePe, Easebuzz) including webhook listeners, transaction reconciliation, and failure handling</li>
+          <li>Built Excel data import pipelines handling 50,000+ records per batch using Laravel Queue Jobs and chunk processing</li>
+          <li>Implemented real-time features using Socket.io & Laravel Echo — live scoring, event notifications, and instant data push</li>
+          <li>Developed role-based admin panels (Super Admin, Admin, Agent, Vendor, User) across multiple platforms</li>
+          <li>🏆 Awarded Employee of the Year twice for high-quality delivery, proactive problem-solving, and cross-team collaboration</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-period">Jan 2021 — May 2021</div>
+        <div class="exp-company">Grow Wider</div>
+        <div class="exp-location">Jaipur, India</div>
+      </div>
+      <div>
+        <div class="exp-role">Web Developer</div>
+        <ul class="exp-highlights">
+          <li>Built multi-vendor e-commerce modules including product catalog, cart, order tracking, and vendor dashboards</li>
+          <li>Implemented JWT-based authentication, role-based access control, and secure payment system integrations</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get in touch</div>
+  <h2>Let's Work Together</h2>
+
+  <div class="contact-wrapper">
+    <div class="contact-info">
+      <p>I'm open to freelance projects, full-time opportunities, and collaborations. Whether you need a robust Laravel backend, REST APIs, real-time features, or full-stack development — let's talk.</p>
+      
+      <div class="contact-links">
+        <a href="tel:+917597318763" class="contact-link">
+          <span class="contact-link-icon">📞</span>
+          +91 7597318763
+        </a>
+        <a href="mailto:monikashrma2000@gmail.com" class="contact-link">
+          <span class="contact-link-icon">✉️</span>
+          monikashrma2000@gmail.com
+        </a>
+        <a href="https://linkedin.com/in/monika-sharma-1b6b311ab" class="contact-link" target="_blank">
+          <span class="contact-link-icon">💼</span>
+          linkedin.com/in/monika-sharma-1b6b311ab
+        </a>
+        <a href="#" class="contact-link">
+          <span class="contact-link-icon">📍</span>
+          Jaipur, Rajasthan, India
+        </a>
+      </div>
+
+      <div class="award-badge">
+        <div class="award-badge-icon">🏆</div>
+        <div class="award-badge-text">
+          <strong>2× Employee of the Year</strong>
+          Recognized for exceptional delivery, technical ownership, and cross-team collaboration at Aamod IT Solutions.
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 2.5rem;">
+        <div style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--highlight); margin-bottom: 1.5rem;">What I can help you with</div>
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <div style="display: flex; gap: 1rem; align-items: flex-start;">
+            <span style="color: var(--accent3); font-size: 1.2rem; min-width: 28px;">→</span>
+            <div>
+              <div style="font-weight: 500; color: var(--text); margin-bottom: 0.2rem;">API Development</div>
+              <div style="font-size: 0.83rem; color: var(--muted);">RESTful APIs, documentation, versioning, and mobile app integration</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 1rem; align-items: flex-start;">
+            <span style="color: var(--accent3); font-size: 1.2rem; min-width: 28px;">→</span>
+            <div>
+              <div style="font-weight: 500; color: var(--text); margin-bottom: 0.2rem;">Payment Integration</div>
+              <div style="font-size: 0.83rem; color: var(--muted);">Razorpay, Stripe, PhonePe, Easebuzz — from setup to production</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 1rem; align-items: flex-start;">
+            <span style="color: var(--accent3); font-size: 1.2rem; min-width: 28px;">→</span>
+            <div>
+              <div style="font-weight: 500; color: var(--text); margin-bottom: 0.2rem;">Admin Panels & Dashboards</div>
+              <div style="font-size: 0.83rem; color: var(--muted);">Role-based multi-level admin systems with complete CRUD</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 1rem; align-items: flex-start;">
+            <span style="color: var(--accent3); font-size: 1.2rem; min-width: 28px;">→</span>
+            <div>
+              <div style="font-weight: 500; color: var(--text); margin-bottom: 0.2rem;">Real-Time Features</div>
+              <div style="font-size: 0.83rem; color: var(--muted);">Live scoring, notifications, chat, and WebSocket broadcasting</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 1rem; align-items: flex-start;">
+            <span style="color: var(--accent3); font-size: 1.2rem; min-width: 28px;">→</span>
+            <div>
+              <div style="font-weight: 500; color: var(--text); margin-bottom: 0.2rem;">Full-Stack Applications</div>
+              <div style="font-size: 0.83rem; color: var(--muted);">End-to-end Laravel + React applications for any domain</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Monika Sharma — Backend Developer, Jaipur</p>
+  <p>Built with passion & clean code ✦</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 100);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Staggered reveal for cards
+  document.querySelectorAll('.skills-grid .skill-card, .projects-grid .project-card').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 3) * 0.1}s`;
+  });
+</script>
+</body>
+</html>
